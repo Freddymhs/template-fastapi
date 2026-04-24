@@ -29,7 +29,10 @@ async def app_error_handler(_request: Request, exc: AppError) -> JSONResponse:
 async def validation_error_handler(
     _request: Request, exc: RequestValidationError
 ) -> JSONResponse:
-    first_error = exc.errors()[0]
+    errors = exc.errors()
+    if not errors:
+        return JSONResponse(status_code=422, content={"error": "Validation error"})
+    first_error = errors[0]
     field = " → ".join(str(loc) for loc in first_error["loc"])
     return JSONResponse(
         status_code=422,

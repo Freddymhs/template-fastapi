@@ -6,14 +6,26 @@ Key difference from Prisma: migrations are SQL files you control explicitly.
 """
 
 import os
+import sys
+from pathlib import Path
 from logging.config import fileConfig
 
+from dotenv import load_dotenv
 from sqlalchemy import engine_from_config, pool
 from alembic import context
 
+# Ensure project root is on sys.path so `app` is importable when running
+# alembic commands from the project root directory.
+_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_root))
+
+# Load .env so DATABASE_URL and other settings are available without
+# having to export them manually before running alembic commands.
+load_dotenv(_root / ".env")
+
 # Import all models so Alembic can detect schema changes for autogenerate
-from app.config.database import Base
-import app.models  # noqa: F401 — registers all models on Base.metadata
+from app.config.database import Base  # noqa: E402
+import app.models  # noqa: F401 E402 — registers all models on Base.metadata
 
 config = context.config
 

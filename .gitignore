@@ -37,3 +37,7 @@ Thumbs.db
 # Alembic
 alembic/versions/*.py
 !alembic/versions/.gitkeep
+
+# Herramientas AI/desarrollo
+.claude/settings.local.json
+.serena/

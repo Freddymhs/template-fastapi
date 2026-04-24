@@ -28,7 +28,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   # restrict in production (like BACKOFFICE_URL in express templates)
+    allow_origins=settings.CORS_ORIGINS or ["*"],  # set CORS_ORIGINS in .env for production
     allow_methods=["*"],
     allow_headers=["*"],
 )

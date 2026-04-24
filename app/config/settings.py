@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "template-fastapi"
     DEBUG: bool = False
     LOG_LEVEL: str = "INFO"
+    CORS_ORIGINS: list[str] = []  # e.g. ["https://app.example.com"]
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
